@@ -423,41 +423,45 @@ public class TopicPartitionWriter {
             || !encodedPartition.equals(currentEncodedPartition)
     );
 
-    log.trace(
-        "Checking rotation on time for topic-partition '{}' "
-            + "with recordCount '{}' and encodedPartition '{}'",
-        tp,
-        recordCount,
-        encodedPartition
-    );
+    if (log.isTraceEnabled()) {
+      log.trace(
+          "Checking rotation on time for topic-partition '{}' "
+              + "with recordCount '{}' and encodedPartition '{}'",
+          tp,
+          recordCount,
+          encodedPartition
+      );
 
-    log.trace(
-        "Should apply periodic time-based rotation for topic-partition '{}':"
-            + " (rotateIntervalMs: '{}', baseRecordTimestamp: "
-            + "'{}', timestamp: '{}', encodedPartition: '{}', currentEncodedPartition: '{}')? {}",
-        tp,
-        rotateIntervalMs,
-        baseRecordTimestamp,
-        recordTimestamp,
-        encodedPartition,
-        currentEncodedPartition,
-        periodicRotation
-    );
+      log.trace(
+          "Should apply periodic time-based rotation for topic-partition '{}':"
+              + " (rotateIntervalMs: '{}', baseRecordTimestamp: "
+              + "'{}', timestamp: '{}', encodedPartition: '{}', currentEncodedPartition: '{}')? {}",
+          tp,
+          rotateIntervalMs,
+          baseRecordTimestamp,
+          recordTimestamp,
+          encodedPartition,
+          currentEncodedPartition,
+          periodicRotation
+      );
+    }
     return periodicRotation || shouldApplyScheduledRotation(now);
   }
 
   private boolean shouldApplyScheduledRotation(long now) {
     boolean scheduledRotation = rotateScheduleIntervalMs > 0 && now >= nextScheduledRotation;
-    log.trace(
-        "Should apply scheduled rotation for topic-partition '{}':"
-            + " (rotateScheduleIntervalMs: '{}', nextScheduledRotation:"
-            + " '{}', now: '{}')? {}",
-        tp,
-        rotateScheduleIntervalMs,
-        nextScheduledRotation,
-        now,
-        scheduledRotation
-    );
+    if (log.isTraceEnabled()) {
+      log.trace(
+          "Should apply scheduled rotation for topic-partition '{}':"
+              + " (rotateScheduleIntervalMs: '{}', nextScheduledRotation:"
+              + " '{}', now: '{}')? {}",
+          tp,
+          rotateScheduleIntervalMs,
+          nextScheduledRotation,
+          now,
+          scheduledRotation
+      );
+    }
     return scheduledRotation;
   }
 
@@ -486,13 +490,15 @@ public class TopicPartitionWriter {
 
   private boolean rotateOnSize() {
     boolean messageSizeRotation = recordCount >= flushSize;
-    log.trace("Should apply size-based rotation for topic-partition '{}':"
-            + " (count {} >= flush size {})? {}",
-        tp,
-        recordCount,
-        flushSize,
-        messageSizeRotation
-    );
+    if (log.isTraceEnabled()) {
+      log.trace("Should apply size-based rotation for topic-partition '{}':"
+              + " (count {} >= flush size {})? {}",
+          tp,
+          recordCount,
+          flushSize,
+          messageSizeRotation
+      );
+    }
     return messageSizeRotation;
   }
 
